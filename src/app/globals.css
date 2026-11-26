@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/*
+ * PLACEHOLDER DESIGN TOKENS
+ * Official FLUIDCAR brand colours and typefaces have not been supplied yet.
+ * This neutral graphite palette with a single cool "signal" accent is a
+ * stand-in; swap the values below once the brand assets are approved.
+ */
+@theme {
+  --color-ink: #07090c;
+  --color-graphite-950: #0a0d11;
+  --color-graphite-900: #0f1318;
+  --color-graphite-800: #161b22;
+  --color-graphite-700: #232a33;
+  --color-graphite-600: #343d48;
+  --color-fg: #e9edf2;
+  --color-fg-muted: #9aa5b3;
+  --color-fg-subtle: #6b7684;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+
+  /* Model / computation accent */
+  --color-signal: #6cc8ff;
+  --color-signal-dim: rgb(108 200 255 / 0.14);
+  /* Human driver trace: warm white, deliberately distinct from the model accent */
+  --color-human: #f4efe6;
+  /* Placeholder marking */
+  --color-pending: #e8b75c;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --animate-flow: flow 1.4s linear infinite;
+  --animate-neuron: neuron 3.2s ease-in-out infinite;
+
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -20;
+    }
+  }
+  @keyframes neuron {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
